@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HealthFlow is a simple personal wellness tracker.">
+  <title>HealthFlow | Daily Wellness</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#home">
+        <span class="brand-icon">H</span>
+        <span>Health<span class="brand-accent">Flow</span></span>
+      </a>
+
+      <p class="side-label">MENU</p>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-page="activity"><span>↗</span> Activity</button>
+        <button class="nav-link" data-page="water"><span>◉</span> Water intake</button>
+        <button class="nav-link" data-page="journal"><span>▤</span> Daily journal</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="side-tip">
+          <span class="tip-icon">✦</span>
+          <h3>One day at a time</h3>
+          <p>Healthy routines are built with small, repeatable steps.</p>
+        </div>
+        <div class="profile">
+          <div class="profile-avatar">Y</div>
+          <div><strong>My wellness space</strong><small>Personal tracker</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="top-kicker">YOUR PERSONAL WELLNESS SPACE</p>
+          <h1 id="pageTitle">Good day, take care of yourself.</h1>
+        </div>
+        <div class="date-chip" id="todayDate"></div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="page active" id="page-home">
+        <div class="welcome-card">
+          <div>
+            <p class="eyebrow">A LITTLE CHECK-IN</p>
+            <h2>Your health journey,<br><span>at your own pace.</span></h2>
+            <p>Keep an eye on the everyday things that help you feel your best.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="plant-pot"></div>
+            <div class="plant-leaf leaf-one"></div>
+            <div class="plant-leaf leaf-two"></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TODAY AT A GLANCE</p>
+            <h2>Daily summary</h2>
+          </div>
+          <span class="muted-small">Your entries update as you go</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon purple">◷</div>
+            <p class="stat-label">SLEEP</p>
+            <strong class="stat-number" id="sleepSummary">—</strong>
+            <small>hours last night</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon aqua">◉</div>
+            <p class="stat-label">WATER</p>
+            <strong class="stat-number" id="waterSummary">0 <em>ml</em></strong>
+            <small>of your daily goal</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon orange">↗</div>
+            <p class="stat-label">MOVEMENT</p>
+            <strong class="stat-number" id="stepsSummary">0</strong>
+            <small>steps today</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon pink">♡</div>
+            <p class="stat-label">MOOD</p>
+            <strong class="stat-number mood-summary" id="moodSummary">Not set</strong>
+            <small>your daily check-in</small>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">STAY HYDRATED</p>
+                <h2>Water tracker</h2>
+              </div>
+              <span class="panel-symbol aqua-text">◉</span>
+            </div>
+
+            <div class="water-progress">
+              <div class="water-circle" id="waterCircle">
+                <div>
+                  <strong id="waterPercent">0%</strong>
+                  <small>daily goal</small>
+                </div>
+              </div>
+              <div class="water-info">
+                <strong id="waterAmount">0 ml</strong>
+                <p id="waterRemaining">2,000 ml to go</p>
+                <div class="progress-track"><span id="waterBar"></span></div>
+              </div>
+            </div>
+
+            <div class="quick-water">
+              <button type="button" data-water="250">+ 250 ml</button>
+              <button type="button" data-water="500">+ 500 ml</button>
+              <button type="button" id="customWaterButton">Custom</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">HOW ARE YOU FEELING?</p>
+                <h2>Mood check-in</h2>
+              </div>
+              <span class="panel-symbol pink-text">♡</span>
+            </div>
+
+            <p class="muted-small mood-question">
+              Choose the option that feels closest to your day.
+            </p>
+
+            <div class="mood-options" id="moodOptions">
+              <button type="button" data-mood="Great"><span>☺</span><small>Great</small></button>
+              <button type="button" data-mood="Good"><span>🙂</span><small>Good</small></button>
+              <button type="button" data-mood="Okay"><span>😐</span><small>Okay</small></button>
+              <button type="button" data-mood="Low"><span>☹</span><small>Low</small></button>
+              <button type="button" data-mood="Stressed"><span>〰</span><small>Stressed</small></button>
+            </div>
+
+            <p class="saved-note" id="moodSaved">Your check-in is just for you.</p>
+          </section>
+        </div>
+
+        <section class="panel quick-entry">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">A FEW MORE DETAILS</p>
+              <h2>Daily wellness log</h2>
+            </div>
+          </div>
+
+          <form id="dailyForm" class="daily-form">
+            <label>
+              Sleep last night (hours)
+              <input id="sleepInput" type="number" min="0" max="24" step="0.5" placeholder="e.g. 7.5">
+            </label>
+            <label>
+              Steps today
+              <input id="stepsInput" type="number" min="0" max="100000" step="1" placeholder="e.g. 6500">
+            </label>
+            <label>
+              Daily water goal (ml)
+              <input id="waterGoalInput" type="number" min="250" max="10000" step="250" value="2000">
+            </label>
+            <button class="primary-button" type="submit">Save today's log</button>
+          </form>
+        </section>
+      </section>
+
+      <!-- ACTIVITY -->
+      <section class="page" id="page-activity">
+        <div class="page-intro">
+          <p class="eyebrow">MOVE A LITTLE MORE</p>
+          <h2>Activity tracker</h2>
+          <p>Record movement that fits your day. Every bit counts.</p>
+        </div>
+
+        <div class="activity-highlight">
+          <div>
+            <span class="eyebrow">TODAY'S STEPS</span>
+            <strong id="activitySteps">0</strong>
+            <p>steps recorded</p>
+          </div>
+          <div class="step-mark">↗</div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ADD YOUR MOVEMENT</p>
+              <h2>Log an activity</h2>
+            </div>
+          </div>
+
+          <form id="activityForm" class="activity-form">
+            <label>
+              Activity name
+              <input id="activityName" type="text" maxlength="50" placeholder="e.g. Evening walk" required>
+            </label>
+            <label>
+              Duration (minutes)
+              <input id="activityDuration" type="number" min="1" max="1440" placeholder="30" required>
+            </label>
+            <label>
+              Steps (optional)
+              <input id="activityStepsInput" type="number" min="0" max="100000" placeholder="2500">
+            </label>
+            <button class="primary-button" type="submit">Add activity</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR MOVEMENT</p>
+              <h2>Today's activities</h2>
+            </div>
+            <span class="count-pill" id="activityCount">0 activities</span>
+          </div>
+
+          <div id="activityList" class="activity-list"></div>
+          <p class="empty-state" id="activityEmpty">
+            No activities logged yet. Add a walk, workout or any movement you did today.
+          </p>
+        </section>
+      </section>
+
+      <!-- WATER -->
+      <section class="page" id="page-water">
+        <div class="page-intro">
+          <p class="eyebrow">HYDRATION HABITS</p>
+          <h2>Water intake</h2>
+          <p>Keep a simple record of the water you drink throughout the day.</p>
+        </div>
+
+        <section class="panel water-page-panel">
+          <div class="water-page-top">
+            <div>
+              <p class="eyebrow">TODAY'S INTAKE</p>
+              <h2 id="waterPageAmount">0 ml</h2>
+              <p id="waterPageGoal">Daily goal: 2,000 ml</p>
+            </div>
+            <div class="big-water-icon">◉</div>
+          </div>
+
+          <div class="large-progress"><span id="waterPageBar"></span></div>
+          <p class="progress-caption" id="waterPagePercent">0% of your goal</p>
+
+          <div class="water-buttons">
+            <button type="button" data-water="150">+ 150 ml</button>
+            <button type="button" data-water="250">+ 250 ml</button>
+            <button type="button" data-water="500">+ 500 ml</button>
+            <button type="button" id="waterCustomPage">Custom amount</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">TODAY'S RECORD</p>
+              <h2>Water entries</h2>
+            </div>
+            <span class="count-pill" id="waterEntryCount">0 entries</span>
+          </div>
+
+          <div id="waterEntryList" class="entry-list"></div>
+          <p class="empty-state" id="waterEmpty">
+            No water entries yet. Add your first glass above.
+          </p>
+        </section>
+      </section>
+
+      <!-- JOURNAL -->
+      <section class="page" id="page-journal">
+        <div class="page-intro">
+          <p class="eyebrow">PAUSE AND REFLECT</p>
+          <h2>Daily journal</h2>
+          <p>A few words about your day can help you notice patterns over time.</p>
+        </div>
+
+        <section class="panel journal-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">TODAY'S NOTE</p>
+              <h2>How was your day?</h2>
+            </div>
+            <span class="panel-symbol pink-text">♡</span>
+          </div>
+
+          <form id="journalForm">
+            <label for="journalText">Write anything you want to remember</label>
+            <textarea id="journalText" rows="7" maxlength="1200" placeholder="Today I felt... Something that went well was..."></textarea>
+            <div class="journal-footer">
+              <small id="characterCount">0 / 1200</small>
+              <button class="primary-button" type="submit">Save journal entry</button>
+            </div>
+          </form>
+          <p class="saved-note" id="journalSaved"></p>
+        </section>
+
+        <section class="panel privacy-note">
+          <strong>Your space, your notes.</strong>
+          <p>Your journal entry is stored in this browser on this device. It is not sent to a server.</p>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>HealthFlow</span>
+        <span>Small steps. Better balance.</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
